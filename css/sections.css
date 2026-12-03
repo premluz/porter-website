@@ -1,0 +1,13 @@
+.section-head { display: grid; gap: var(--s-24); margin-bottom: var(--s-64); }
+
+/* Set up in three steps, as a ruled row rather than more cards. */
+.setup { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: var(--s-96); border-top: 1px solid var(--line); }
+.setup li { display: grid; gap: var(--s-8); align-content: start; padding: var(--s-32) var(--s-32) 0 0; }
+.setup li + li { padding-left: var(--s-32); border-left: 1px solid var(--line); }
+.setup span { font-size: var(--text-xl); font-weight: 600; letter-spacing: var(--track-title); line-height: 1; color: var(--lavender); }
+.setup p { color: var(--ink-2); font-size: var(--text-sm); }
+
+@media (max-width: 860px) {
+  .setup { grid-template-columns: 1fr; }
+  .setup li, .setup li + li { padding: var(--s-24) 0; border-left: 0; border-bottom: 1px solid var(--line); }
+}

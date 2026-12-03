@@ -1,0 +1,56 @@
+/* Dawn: the light half of the page. The same components, with dark ink. */
+.dawn { --ink: var(--ink-d); --ink-2: var(--ink-d2); --ink-3: var(--ink-d3); --line: var(--line-d); --fill: var(--fill-d); color: var(--ink); background: var(--dawn); }
+.dawn .soft { color: var(--violet); }
+
+/* The dome: night ends in an arc and the dusk colours spill out beneath it. As --p goes from 0 to 1 with the scroll
+   (js/dome.js) the arc narrows and deepens and its bands spread, so the dark lifts away like a sunrise. */
+.dome {
+  --p: 0.5; height: 120vh; margin-bottom: -32vh; pointer-events: none;
+  background:
+    linear-gradient(var(--night), transparent 16%),
+    radial-gradient(ellipse calc(125% - var(--p) * 40%) calc(38% + var(--p) * 58%) at 50% 0%,
+      var(--night) calc(44% - var(--p) * 20%),
+      var(--dusk-deep) calc(58% - var(--p) * 18%),
+      var(--violet) calc(72% - var(--p) * 12%),
+      var(--lavender) calc(84% - var(--p) * 6%),
+      var(--warm) 93%,
+      var(--dawn) 100%);
+}
+
+.privacy { padding-top: 0; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--s-96); border-top: 1px solid var(--line); }
+.facts div { display: grid; gap: var(--s-8); align-content: start; padding: var(--s-32) var(--s-32) var(--s-32) 0; border-bottom: 1px solid var(--line); }
+.facts div:nth-child(even) { padding-left: var(--s-32); border-left: 1px solid var(--line); }
+.facts p { color: var(--ink-2); max-width: 30em; }
+
+.film-video { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); background: var(--night); box-shadow: var(--film-shadow); }
+
+.faq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--s-48); align-items: start; }
+details { border-top: 1px solid var(--line); }
+details:last-child { border-bottom: 1px solid var(--line); }
+summary { display: flex; justify-content: space-between; align-items: center; gap: var(--s-16); padding: var(--s-24) 0; font-size: var(--text-lg); font-weight: 600; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; flex: none; font-weight: 400; font-size: var(--text-xl); line-height: 1; color: var(--ink-3); transition: rotate 0.3s var(--ease); }
+details[open] summary::after { rotate: 45deg; }
+details p { padding-bottom: var(--s-24); color: var(--ink-2); max-width: 38em; }
+
+/* The close: the cast in a calm row, Porter in the middle, and the dusk on the horizon below. */
+.access { padding-bottom: var(--s-160); background: radial-gradient(ellipse 90% 60% at 50% 115%, var(--lavender) 0%, var(--warm) 34%, transparent 70%); }
+.access-inner { display: grid; justify-items: center; gap: var(--s-32); text-align: center; }
+.lineup { display: flex; align-items: flex-end; gap: var(--s-16); }
+.lineup .mascot { width: 56px; height: 56px; }
+.lineup .lineup-porter .mascot { width: 104px; height: 104px; }
+.button-dark { background: var(--night); color: var(--dawn); }
+.button-dark:hover { background: var(--dusk-deep); }
+
+.footer { display: flex; justify-content: space-between; align-items: center; gap: var(--s-16); padding-block: var(--s-32); border-top: 1px solid var(--line); font-size: var(--text-sm); }
+.footer-brand { display: inline-flex; align-items: center; gap: var(--s-8); font-weight: 700; }
+.footer-brand .mascot { width: 22px; height: 22px; }
+
+@media (max-width: 760px) {
+  .facts, .faq-grid { grid-template-columns: 1fr; }
+  .facts div:nth-child(even) { padding-left: 0; border-left: 0; }
+  .lineup .mascot { width: 40px; height: 40px; }
+  .lineup .lineup-porter .mascot { width: 72px; height: 72px; }
+  .footer { flex-direction: column; align-items: flex-start; }
+}

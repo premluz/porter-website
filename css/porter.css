@@ -1,0 +1,85 @@
+/* Porter on the screen's right edge. One black shape with flared corners that grows from the docked face, to the
+   capsule of faces under the pointer, to the open pane: the same silhouette throughout. The motion is the app's
+   (Tokens.Motion): growing into the faces pops like a drop of liquid, the pane settles with one small bounce, and
+   folding back into the tab has no overshoot. */
+.porter { position: absolute; right: 0; top: 50%; z-index: 70; }
+.porter-shell {
+  position: absolute; right: 0; top: 0; translate: 0 -50%; width: 3em; height: 4.8em; background: var(--porter-surface);
+  border-radius: 1.3em 0 0 1.3em; scale: 1; transform-origin: 100% 50%;
+  transition: width 0.38s var(--spring-fold), height 0.38s var(--spring-fold), scale 0.38s var(--spring-fold);
+}
+.porter-shell::before, .porter-shell::after { content: ''; position: absolute; right: 0; width: 1.3em; height: 1.3em; }
+.porter-shell::before { bottom: 100%; background: radial-gradient(circle at 0 0, transparent 1.3em, var(--porter-surface) calc(1.3em + 0.5px)); }
+.porter-shell::after { top: 100%; background: radial-gradient(circle at 0 100%, transparent 1.3em, var(--porter-surface) calc(1.3em + 0.5px)); }
+.porter-clip { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.porter-face, .porter-capsule, .porter-pane { position: absolute; right: 0; top: 50%; translate: 0 -50%; transition: opacity 0.12s ease-out; }
+
+.porter-face { right: 0.4em; width: 2.2em; height: 2.2em; --tone: var(--green); transition: opacity 0.14s 0.22s ease-out; }
+.stage[data-tone="needs"] .porter-face { --tone: var(--amber); }
+.porter-capsule { display: grid; justify-items: center; gap: 1em; width: 3.8em; opacity: 0; }
+.porter-capsule .mascot { width: 2em; height: 2em; transition: scale 0.2s var(--spring-pop); }
+/* The face under the pointer swells. */
+.porter-capsule .mascot.is-on { scale: 1.14; }
+.porter-pane { width: 24em; height: 31.6em; padding: 1.2em; opacity: 0; }
+
+.stage[data-view="peek"] .porter-shell { width: 3.8em; height: 19.8em; transition: width 0.42s var(--spring-pop), height 0.42s var(--spring-pop); }
+.stage[data-view="pane"] .porter-shell { width: 24em; height: 31.6em; transition: width 0.42s var(--spring-settle), height 0.42s var(--spring-settle); }
+.stage[data-view="peek"] .porter-face, .stage[data-view="pane"] .porter-face { opacity: 0; transition: opacity 0.12s ease-out; }
+.stage[data-view="peek"] .porter-capsule { opacity: 1; transition: opacity 0.16s 0.06s ease-out; }
+.stage[data-view="pane"] .porter-pane { opacity: 1; }
+
+/* The scroll scene's turn: when the heading becomes "One place for every agent", the tab swells to its large size
+   with the same pop (js/gather/scrub.js sets how large), and folds back if the page is scrolled up again. */
+.hero[data-scene="b"] .porter-shell { scale: var(--ps-big, 1); transition: scale 0.62s var(--spring-pop); }
+
+/* Work has ended with a question: the face jumps like a Dock icon, three bounces each lower and quicker, a touch
+   larger at the top of the first (MascotJump). It leaves the tab, so the tab stops clipping it meanwhile. */
+.stage[data-jump="on"] .porter-clip { overflow: visible; }
+.stage[data-jump="on"] .porter-face svg { transform-origin: center bottom; animation: porter-jump 925ms both; }
+@keyframes porter-jump {
+  0% { translate: 0 0; scale: 1; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  21.62% { translate: 0 -64%; scale: 1.15; animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+  43.24% { translate: 0 0; scale: 1; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  59.46% { translate: 0 -25%; animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+  75.68% { translate: 0 0; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  87.84% { translate: 0 -10%; animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+  100% { translate: 0 0; scale: 1; }
+}
+
+/* The capsule's label: beside the face under the pointer. One label; it glides from face to face and only leaves
+   when the pointer leaves the faces. --row is the face it is on (js/demo/hover.js). */
+.porter-tip {
+  position: absolute; right: 4.7em; top: calc(-7.5em + var(--row, 0) * 3em); translate: 0 -50%; display: grid; gap: 0.25em; padding: 0.7em 1em; width: max-content;
+  border-radius: 1em; background: var(--porter-tip); box-shadow: inset 0 0 0 1px var(--mac-glass-edge), var(--mac-shadow);
+  opacity: 0; scale: 0.8; transform-origin: 100% 50%; transition: opacity 0.16s ease-in, scale 0.16s ease-in, top 0.09s ease-out;
+}
+.stage[data-tip="on"] .porter-tip { opacity: 1; scale: 1; transition: opacity 0.14s ease-out, scale 0.34s var(--spring-settle), top 0.09s ease-out; }
+.porter-tip b { font-size: 1.08em; font-weight: 500; }
+.meta { display: flex; align-items: center; gap: 0.5em; font-size: 0.86em; color: var(--ink-3); white-space: nowrap; }
+.tag { padding: 0.05em 0.6em; border-radius: var(--radius-full); background: var(--fill-2); color: var(--ink); font-style: normal; font-weight: 600; }
+
+/* The pane's contents. Also used, at their own size, in the feature tiles further down the page. */
+.pane-search { padding: 0.6em 0.9em; border-radius: 0.7em; background: var(--fill); color: var(--ink-3); }
+.pane-group { margin: 1em 0 0.3em 0.6em; font-size: 0.74em; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3); }
+.pane-row { position: relative; display: grid; grid-template-columns: 1.7em minmax(0, 1fr); gap: 0.8em; align-items: center; padding: 0.5em 0.6em; border-radius: 0.7em; }
+.pane-row .mascot { width: 1.7em; height: 1.7em; }
+.pane-row b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pane-row.is-hot { background: var(--amber-wash); }
+
+/* The pane's one hover highlight: it slides to the row under the pointer, critically damped, so a fast sweep never
+   overshoots a row being read. */
+.pane-hover { position: absolute; left: 0.6em; right: 0.6em; top: var(--top, 0); height: var(--height, 0); border-radius: 0.7em; background: var(--fill-2); opacity: 0; transition: opacity 0.1s ease-out, top 0.18s var(--spring-fold), height 0.18s var(--spring-fold); }
+.pane-hover[data-on="true"] { opacity: 1; }
+
+/* Opening, the rows arrive one after another, each rising a little; closing, they are gone at once. */
+.porter-pane > :not(.pane-hover) { opacity: 0; translate: 0 0.5em; transition: opacity 0.07s ease-out, translate 0.07s ease-out; }
+.stage[data-view="pane"] .porter-pane > :not(.pane-hover) { opacity: 1; translate: 0 0; transition: opacity 0.18s ease-out, translate 0.18s ease-out; transition-delay: calc(100ms + var(--order, 0) * 15ms); }
+.porter-pane > :nth-child(3) { --order: 1; }
+.porter-pane > :nth-child(4) { --order: 2; }
+.porter-pane > :nth-child(5) { --order: 3; }
+.porter-pane > :nth-child(6) { --order: 4; }
+.porter-pane > :nth-child(7) { --order: 5; }
+.porter-pane > :nth-child(8) { --order: 6; }
+.porter-pane > :nth-child(9) { --order: 7; }
+.porter-pane > :nth-child(10) { --order: 8; }
+.porter-pane > :nth-child(11) { --order: 9; }

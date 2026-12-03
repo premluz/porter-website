@@ -1,0 +1,39 @@
+/* The pinned scene the hero turns into as you scroll (js/gather/scrub.js). The hero's own windows part and drift
+   off the screen, the agents hop from behind them into a row under the heading, and then into Porter. */
+.hero-track { --hop: clamp(52px, 6.4vw, 92px); position: relative; }
+.hero-run { height: 0; }
+.hero-track.is-scrub .hero-run { height: 380vh; }
+
+/* The part of the pinned hero that fills the screen: the headings and the row sit in it. */
+.hero-view { position: absolute; inset: auto 0 0 0; height: 100svh; pointer-events: none; }
+/* The heading and the row the agents land in are one group, centred on the screen together. */
+.gather-group { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: calc(var(--hop) * 0.45); padding-inline: var(--gutter); text-align: center; }
+.gather-titles { display: grid; place-items: center; }
+.gather-title { grid-area: 1 / 1; opacity: 0; translate: 0 16px; transition: opacity 0.5s var(--ease), translate 0.6s var(--ease); }
+.gather-title-a { font-size: clamp(40px, 6.6vw, 104px); letter-spacing: -0.045em; }
+.gather-title-b { font-size: clamp(32px, 4.8vw, 76px); }
+.hero[data-scene="a"] .gather-title-a, .hero[data-scene="b"] .gather-title-b { opacity: 1; translate: 0 0; }
+.hero[data-scene="b"] .gather-title-a { translate: 0 -16px; }
+.gather-slots { display: flex; justify-content: center; gap: calc(var(--hop) * 0.32); }
+.gather-slots li { width: var(--hop); height: var(--hop); }
+
+/* While the scene plays, the hero's copy and Dock step aside and every window is lit. */
+.hero-copy, .dock { transition: opacity 0.5s var(--ease); }
+.hero[data-gather="true"] .hero-copy, .hero[data-gather="true"] .dock { opacity: 0; pointer-events: none; }
+.hero[data-gather="true"] .win { filter: none; }
+
+/* The agents. Each waits behind its own window (one layer below it), and is in front of everything once it is out. */
+.hopper { position: absolute; left: 0; top: 0; width: 4.4em; height: 4.4em; translate: calc(var(--x, 0px) - 50%) calc(var(--y, 0px) - 50%); scale: var(--sx, 1) var(--sy, 1); transition: opacity 0.2s; }
+.hopper[data-from="app"] { z-index: 4; }
+.hopper[data-from="ide"] { z-index: 9; }
+.hopper[data-from="browser"] { z-index: 19; }
+.hopper[data-from="term"] { z-index: 29; }
+.hopper[data-out="true"] { z-index: 60; }
+.hopper[data-gone="true"] { opacity: 0; }
+.hopper[data-out="false"] svg { animation: peek 3.4s ease-in-out infinite; }
+.hopper:nth-of-type(2n) svg { animation-delay: -1.3s; }
+@keyframes peek {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 16%; }
+}
+

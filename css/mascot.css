@@ -1,0 +1,32 @@
+/* The cast: one family, many shapes, the same eyes. Each mascot is drawn by js/mascot.js into a .mascot element. */
+.mascot { display: inline-block; flex: none; width: 1em; height: 1em; --tone: var(--lavender); }
+.mascot svg { width: 100%; height: 100%; overflow: visible; }
+.mascot[data-tone="lavender"] { --tone: var(--lavender); }
+.mascot[data-tone="coral"] { --tone: var(--coral); }
+.mascot[data-tone="mist"] { --tone: var(--mist); }
+.mascot[data-tone="graphite"] { --tone: var(--graphite); }
+.mascot[data-tone="blue"] { --tone: var(--blue); }
+.mascot[data-tone="green"] { --tone: var(--green); }
+.mascot[data-tone="amber"] { --tone: var(--amber); }
+.mascot[data-tone="quiet"], .mascot[data-tone="unknown"] { --tone: var(--quiet); }
+
+.m-body { fill: var(--tone); transition: fill 0.6s var(--ease); }
+.m-shine { fill: url(#mascot-shine); }
+.m-shade { fill: url(#mascot-shade); }
+.shine-a { stop-color: var(--white); stop-opacity: 0.45; }
+.shine-b { stop-color: var(--white); stop-opacity: 0; }
+.shade-a { stop-color: var(--eye); stop-opacity: 0; }
+.shade-b { stop-color: var(--eye); stop-opacity: 0.32; }
+
+/* Unknown stays unknown: an outline, never a guess. */
+.mascot[data-tone="unknown"] .m-body { fill: transparent; stroke: var(--tone); stroke-width: 6; stroke-dasharray: 10 8; }
+.mascot[data-tone="unknown"] .m-shine, .mascot[data-tone="unknown"] .m-shade { display: none; }
+.mascot[data-tone="unknown"] .m-eyes { fill: var(--tone); }
+
+/* Eyes follow the pointer (js sets --gx and --gy between -1 and 1) and blink on their own clock. */
+.m-eyes { fill: var(--eye); transform: translate(calc(var(--gx, 0) * 7px), calc(var(--gy, 0) * 6px)); transition: transform 0.2s var(--ease); }
+.m-eyes rect { transform-box: fill-box; transform-origin: center; animation: mascot-blink 5.2s var(--blink-delay, 0s) infinite; }
+@keyframes mascot-blink {
+  0%, 95%, 100% { transform: scaleY(1); }
+  97.5% { transform: scaleY(0.12); }
+}

@@ -1,0 +1,63 @@
+/* Mac windows on the stage. Sizes are in em of the stage (1em is 12 design points). */
+.win {
+  position: absolute; display: flex; flex-direction: column; overflow: hidden; border-radius: 0.85em;
+  background: var(--mac-window); box-shadow: var(--mac-shadow), inset 0 0 0 1px var(--mac-edge);
+  filter: brightness(0.84) saturate(0.9); transition: filter 0.5s var(--ease), box-shadow 0.5s var(--ease), opacity 0.5s var(--ease);
+  /* js/gather/scrub.js carries each window to its corner with these. */
+  translate: var(--tx, 0px) var(--ty, 0px); scale: var(--ts, 1);
+}
+.win-app { left: 50em; top: 0; width: 33em; height: 25em; z-index: 5; }
+.win-ide { left: 2em; top: 3em; width: 58em; height: 40em; z-index: 10; }
+.win-browser { left: 0; top: 26em; width: 33em; height: 33em; z-index: 20; }
+.win-term { left: 41em; top: 29em; width: 41em; height: 32em; z-index: 30; }
+/* The frontmost window: full colour, lit traffic lights, a deeper shadow. */
+.stage[data-front="term"] .win-term, .stage[data-front="ide"] .win-ide { filter: none; box-shadow: var(--mac-shadow-front), inset 0 0 0 1px var(--mac-edge); }
+.stage[data-front="ide"] .win-ide { z-index: 50; }
+
+.win-bar { position: relative; flex: none; display: flex; align-items: center; gap: 0.7em; height: 2.6em; padding-inline: 0.9em; background: var(--mac-bar); }
+.lights { display: flex; gap: 0.55em; }
+.lights i { width: 0.86em; height: 0.86em; border-radius: 50%; background: var(--mac-light-idle); transition: background 0.4s; }
+.stage[data-front="term"] .win-term .lights i:nth-child(1), .stage[data-front="ide"] .win-ide .lights i:nth-child(1) { background: var(--mac-red); }
+.stage[data-front="term"] .win-term .lights i:nth-child(2), .stage[data-front="ide"] .win-ide .lights i:nth-child(2) { background: var(--mac-yellow); }
+.stage[data-front="term"] .win-term .lights i:nth-child(3), .stage[data-front="ide"] .win-ide .lights i:nth-child(3) { background: var(--mac-green); }
+
+.status { display: flex; align-items: center; gap: 0.55em; font-size: 0.92em; color: var(--ink-2); }
+.spin { flex: none; width: 0.8em; height: 0.8em; border-radius: 50%; border: 0.14em solid var(--fill-2); border-top-color: var(--green); animation: spin 0.9s linear infinite; }
+@keyframes spin { to { rotate: 360deg; } }
+.composer { flex: none; margin: 0.8em; padding: 0.65em 0.9em; border-radius: 0.8em; background: var(--mac-sunken); box-shadow: inset 0 0 0 1px var(--mac-edge); color: var(--ink-3); }
+
+/* Browser: tab strip, toolbar, a chat that answers as you watch. */
+.win-browser .win-bar { align-items: flex-end; padding-bottom: 0; height: 2.9em; background: var(--mac-sunken); }
+.win-browser .lights { align-self: center; margin-right: 0.4em; }
+.tab { display: flex; align-items: center; gap: 0.6em; padding: 0.5em 0.9em; border-radius: 0.6em 0.6em 0 0; font-size: 0.9em; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tab.is-active { background: var(--mac-bar); color: var(--ink); }
+.win-browser .win-bar > .codicon { align-self: center; color: var(--ink-3); }
+.toolbar { flex: none; display: flex; align-items: center; gap: 0.8em; height: 2.7em; padding-inline: 0.9em; background: var(--mac-bar); color: var(--ink-3); }
+.url { flex: 1; display: flex; align-items: center; gap: 0.5em; padding: 0.38em 1em; border-radius: var(--radius-full); background: var(--mac-sunken); font-size: 0.92em; color: var(--ink-2); }
+.chat { flex: 1; display: flex; flex-direction: column; gap: 1.1em; padding: 1.4em 1.3em 0; min-height: 0; }
+.chat-user { align-self: flex-end; max-width: 82%; padding: 0.7em 1em; border-radius: 1.1em 1.1em 0.3em 1.1em; background: var(--mac-raised); }
+.chat-text { color: var(--ink); line-height: 1.55; min-height: 4.6em; }
+.chat .composer { margin: auto 0 1.2em; }
+.st-done { display: none; }
+.stage[data-chat="done"] .chat .st-live { display: none; }
+.stage[data-chat="done"] .chat .st-done { display: flex; }
+
+/* A Mac notice, top right, from Porter. */
+.notice {
+  position: absolute; right: 4.6em; top: 1.2em; z-index: 65; display: grid; grid-template-columns: 2.9em 1fr auto; gap: 0.9em; align-items: center;
+  width: 23em; padding: 0.9em 1em; border-radius: 1.3em; background: var(--notice-glass); box-shadow: inset 0 0 0 1px var(--mac-glass-edge), var(--mac-shadow);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  opacity: 0; translate: 30% 0; transition: opacity 0.4s var(--ease), translate 0.6s var(--ease);
+}
+.stage[data-notice="on"] .notice { opacity: 1; translate: 0 0; }
+.notice-icon { display: grid; place-items: center; width: 2.9em; height: 2.9em; border-radius: 0.7em; background: var(--app-porter); }
+.notice-icon .mascot { width: 1.9em; height: 1.9em; }
+.notice b { display: block; font-weight: 600; }
+.notice span { color: var(--ink-2); }
+.notice time { align-self: start; font-size: 0.85em; color: var(--ink-3); }
+
+/* The pointer: the Mac's arrow, moved by the demo. */
+.cursor { position: absolute; left: 0; top: 0; z-index: 80; width: 1.5em; height: 2em; translate: var(--cx, 30em) var(--cy, 40em); opacity: 0; pointer-events: none; transition: translate var(--cm, 620ms) var(--ease-move), opacity 0.3s; filter: var(--cursor-shadow); }
+.cursor path { fill: var(--eye); stroke: var(--white); stroke-width: 1.2; stroke-linejoin: round; transform-origin: 0 0; transition: transform 0.12s; }
+.cursor.is-down path { transform: scale(0.84); }
+.stage[data-cursor="on"] .cursor { opacity: 1; }

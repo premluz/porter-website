@@ -1,0 +1,51 @@
+/* Features: one large film tile and five product details, each showing a real piece of Porter's interface. */
+.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s-16); }
+.tile { position: relative; grid-column: span 4; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius-lg); background: var(--night-2); }
+.tile-film { grid-column: span 7; grid-row: span 2; min-height: 560px; }
+.tile-needs, .tile-back { grid-column: span 5; }
+.tile-copy { margin-top: auto; padding: var(--s-24); display: grid; gap: var(--s-8); }
+.tile-copy p { color: var(--ink-2); font-size: var(--text-sm); max-width: 36em; }
+.tile-art { flex: 1; display: grid; align-content: center; padding: var(--s-32) var(--s-24) var(--s-8); min-height: 180px; }
+.ui { font-family: var(--system); font-size: var(--text-xs); line-height: 1.35; }
+
+.tile-film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 30%; }
+.tile-film .tile-copy { position: relative; padding-top: var(--s-96); background: linear-gradient(transparent, var(--night) 70%); }
+
+/* One click back: the path Porter resolves, down to the tab. */
+.path { display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: var(--s-8); }
+.path > i { width: var(--s-24); height: 1px; background: var(--ink-3); }
+.chip-hot { background: var(--amber-wash); color: var(--ink); }
+
+.sources { gap: var(--s-4); }
+.sources p { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; color: var(--ink-2); }
+.toggle { position: relative; width: 30px; height: 18px; border-radius: var(--radius-full); background: var(--fill-2); }
+.toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); transition: translate 0.3s var(--ease); }
+.toggle.is-on { background: var(--green); }
+.toggle.is-on::after { translate: 12px 0; }
+
+.legend { grid-template-columns: 1fr 1fr; gap: var(--s-16) var(--s-12); }
+.legend p { display: flex; align-items: center; gap: var(--s-12); color: var(--ink-2); }
+.legend .mascot { width: 30px; height: 30px; }
+
+.voice { justify-items: center; gap: var(--s-16); text-align: center; }
+.voice .mascot { width: 64px; height: 64px; }
+.voice q { font-size: var(--text-md); font-weight: 500; color: var(--ink-2); }
+.wave { display: flex; align-items: center; gap: var(--s-4); height: var(--s-24); }
+.wave i { width: 3px; height: 100%; border-radius: 2px; background: var(--lavender); animation: wave 1.2s ease-in-out infinite; }
+.wave i:nth-child(2) { animation-delay: -0.9s; }
+.wave i:nth-child(3) { animation-delay: -0.5s; }
+.wave i:nth-child(4) { animation-delay: -0.2s; }
+.wave i:nth-child(5) { animation-delay: -0.7s; }
+@keyframes wave {
+  0%, 100% { scale: 1 0.3; }
+  50% { scale: 1 1; }
+}
+.soon { margin-left: var(--s-8); padding: 2px var(--s-8); border-radius: var(--radius-full); background: var(--fill-2); font-size: 11px; font-style: normal; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); vertical-align: middle; }
+
+@media (max-width: 960px) {
+  .tile, .tile-needs, .tile-back { grid-column: span 6; }
+  .tile-film { grid-column: 1 / -1; min-height: 440px; }
+}
+@media (max-width: 620px) {
+  .tile, .tile-needs, .tile-back { grid-column: 1 / -1; }
+}

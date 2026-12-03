@@ -1,0 +1,52 @@
+/* The site's navigation is the Mac's menu bar: the app name, its menus, and the status items on the right. */
+.menubar {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--menubar-h); display: flex; align-items: center; gap: var(--s-4);
+  padding-inline: var(--s-16); font-family: var(--system); font-size: var(--text-sm); letter-spacing: 0; color: var(--ink);
+  background: var(--menubar-glass); backdrop-filter: blur(28px) saturate(1.6); -webkit-backdrop-filter: blur(28px) saturate(1.6);
+}
+.menubar a { display: inline-flex; align-items: center; height: 28px; padding-inline: 11px; border-radius: 7px; }
+.menubar a:hover { background: var(--mac-menu-hover); }
+.menu-app { gap: var(--s-8); font-weight: 700; }
+.menu-app .mascot { width: 20px; height: 20px; }
+.menu-items { display: flex; font-weight: 500; }
+.menu-status { margin-left: auto; display: flex; align-items: center; gap: var(--s-12); font-weight: 500; }
+.menu-status .menu-cta { background: var(--dawn); color: var(--night); font-weight: 600; height: 26px; }
+.menu-status .menu-cta:hover { background: var(--white); }
+.menu-wifi { width: 16px; height: 12px; fill: currentColor; }
+.menu-battery { position: relative; width: 23px; height: 11px; border-radius: 3.5px; box-shadow: inset 0 0 0 1px var(--ink-3); }
+.menu-battery::before { content: ''; position: absolute; inset: 2px 6px 2px 2px; border-radius: 1.5px; background: currentColor; }
+.menu-battery::after { content: ''; position: absolute; right: -3px; top: 3.5px; width: 2px; height: 4px; border-radius: 0 1px 1px 0; background: var(--ink-3); }
+.menu-clock { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* The Dock: glass shelf, simplified app tiles, a dot under what is running. */
+.dock {
+  position: absolute; left: 50%; bottom: var(--s-12); translate: -50% 0; z-index: 4; display: flex; gap: 10px; padding: var(--s-8);
+  border-radius: 22px; background: var(--mac-glass); box-shadow: inset 0 0 0 1px var(--mac-glass-edge), var(--dock-shadow);
+  backdrop-filter: blur(24px) saturate(1.5); -webkit-backdrop-filter: blur(24px) saturate(1.5);
+}
+.app { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; color: var(--white); font: 700 15px/1 var(--mono); box-shadow: inset 0 1px 0 var(--tile-gloss), var(--tile-shadow); transition: translate 0.3s var(--ease); }
+.app:hover { translate: 0 -6px; }
+.app.is-running::after { content: ''; position: absolute; bottom: -7px; left: 50%; translate: -50% 0; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-2); }
+.app-finder { background: var(--app-finder); }
+.app-finder::before { content: ''; width: 22px; height: 16px; border-radius: 3px 3px 4px 4px; background: var(--glyph); box-shadow: -5px -4px 0 -1px var(--glyph); }
+.app-browser { background: var(--app-browser); }
+.app-browser::before { content: ''; width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--mac-blue); background: conic-gradient(from 45deg, var(--mac-red) 0 50%, transparent 0) center / 5px 16px no-repeat; }
+.app-editor { background: var(--app-editor); }
+.app-editor::before { content: '</>'; }
+.app-terminal { background: var(--app-terminal); }
+.app-terminal::before { content: '>_'; }
+.app-chat { background: var(--app-chat); }
+.app-chat::before { content: ''; width: 24px; height: 19px; border-radius: 10px 10px 10px 3px; background: var(--glyph); }
+.app-notes { background: var(--app-notes); }
+.app-notes::before { content: ''; width: 22px; height: 3px; border-radius: 2px; background: var(--glyph-ink); box-shadow: 0 7px 0 var(--glyph-ink), 0 -7px 0 var(--glyph-ink); }
+.app-porter { background: var(--app-porter); }
+.app-porter .mascot { width: 30px; height: 30px; }
+.dock-rule { width: 1px; margin-block: 6px; background: var(--mac-glass-edge); }
+
+@media (max-width: 860px) {
+  .menu-items, .menu-wifi, .menu-battery { display: none; }
+  .dock { display: none; }
+}
+@media (max-width: 420px) {
+  .menu-clock { display: none; }
+}

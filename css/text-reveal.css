@@ -1,0 +1,9 @@
+/* The heading reveal's runs (js/text-reveal.js), after PremLab's text-stream styles. Hiding is paint-only, so the
+   heading keeps its layout; the edge starts in the text's own ink and passes through the brand colours to clear. */
+.tr-edge {
+  background-image: linear-gradient(to right, currentColor, var(--reveal-1) 22%, var(--reveal-2) 45%, var(--reveal-3) 68%, var(--reveal-4) 85%, transparent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.tr-pending { -webkit-text-fill-color: transparent; }

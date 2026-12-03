@@ -1,0 +1,21 @@
+/* The desktop chat app: a list of chats, the conversation, and a side pane open on the right. In the hero it sits
+   behind the editor, so what shows is mostly that right-hand pane. */
+.win-app { background: var(--vsc-editor); color: var(--vsc-text); border-radius: 1.1em; }
+.app-bar { background: transparent; color: var(--vsc-dim); }
+.app-title { font-weight: 600; color: var(--vsc-text); }
+.app-bar .codicon:last-child { margin-left: auto; }
+.deskapp { flex: 1; display: grid; grid-template-columns: 9.5em 1fr 12em; min-height: 0; }
+.deskapp > * { min-width: 0; }
+
+.app-list { display: grid; align-content: start; gap: 0.15em; padding: 0.2em 0.6em; color: var(--vsc-dim); }
+.app-list p { padding: 0.35em 0.6em; border-radius: 0.5em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.app-list .is-open { background: var(--vsc-selected); color: var(--vsc-text); }
+.app-new { display: flex; align-items: center; gap: 0.5em; margin-bottom: 0.5em; color: var(--vsc-text); }
+
+.deskapp-chat { display: flex; flex-direction: column; gap: 0.9em; padding: 0.6em 1em 0; }
+.app-reply { line-height: 1.5; }
+.deskapp-chat .composer { margin: auto 0 1em; }
+
+.app-pane { display: grid; align-content: start; gap: 0.6em; margin: 0 0.7em 0.7em 0; padding: 0.8em; border-radius: 0.9em; background: var(--vsc-side); box-shadow: inset 0 0 0 1px var(--vsc-border); }
+.app-pane-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+.app-card { display: flex; align-items: center; gap: 0.6em; padding: 0.6em 0.7em; border-radius: 0.6em; background: var(--vsc-input); color: var(--vsc-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

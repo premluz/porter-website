@@ -1,0 +1,43 @@
+/* Feature tile surfaces, after PremLab's LightSurface (studio-ui, components/light-surface): its `tint` look, one soft
+   light from a corner, written as CSS because nothing here is seeded at run time. Over it, the hero's dotted mesh,
+   faded to a shape. No rim and no border: the light is the tile's edge.
+   Knobs for every tile are the custom properties below; per tile, data-light (colour), data-from (corner) and
+   data-dots (the mesh's shape). */
+.tile {
+  isolation: isolate;
+  --surface-color: var(--violet); --surface-x: 0%; --surface-y: 0%;
+  --surface-intensity: 0.26; --surface-reach: 95%;
+  --dots-cell: 20px; --dots-strength: 0.4;
+  --dots-shape: radial-gradient(90% 80% at var(--surface-x) var(--surface-y), black 0%, transparent 70%);
+}
+.tile::before, .tile::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+/* 32% at the source and 0.6 of that at 45% are LightSurface's own tint stops. */
+.tile::before {
+  background-image: radial-gradient(var(--surface-reach) var(--surface-reach) at var(--surface-x) var(--surface-y),
+    color-mix(in oklab, var(--surface-color) calc(32% * var(--surface-intensity)), transparent) 0%,
+    color-mix(in oklab, var(--surface-color) calc(32% * 0.6 * var(--surface-intensity)), transparent) 45%,
+    transparent 80%);
+}
+.tile::after {
+  opacity: var(--dots-strength);
+  background: radial-gradient(circle, var(--wallpaper-dot) 1px, transparent 1.5px) 0 0 / var(--dots-cell) var(--dots-cell);
+  mask-image: var(--dots-shape);
+  -webkit-mask-image: var(--dots-shape);
+}
+
+.tile[data-light="amber"] { --surface-color: var(--amber); }
+.tile[data-light="blue"] { --surface-color: var(--blue); }
+.tile[data-light="mist"] { --surface-color: var(--mist); }
+.tile[data-light="violet"] { --surface-color: var(--violet); }
+.tile[data-light="coral"] { --surface-color: var(--coral); }
+
+/* A light at the top right sits against the tile's art, so it is held back further. */
+.tile[data-from="top-right"] { --surface-x: 100%; --surface-intensity: 0.15; }
+.tile[data-from="bottom-left"] { --surface-y: 100%; }
+.tile[data-from="bottom-right"] { --surface-x: 100%; --surface-y: 100%; }
+
+/* The mesh's shapes; the default follows the light into its corner. */
+.tile[data-dots="disc"] { --dots-shape: radial-gradient(circle at 50% 36%, black 0%, transparent 60%); }
+.tile[data-dots="ring"] { --dots-shape: radial-gradient(circle at 50% 36%, transparent 18%, black 38%, transparent 66%); }
+.tile[data-dots="band"] { --dots-shape: linear-gradient(115deg, transparent 18%, black 50%, transparent 82%); }
+.tile[data-dots="rise"] { --dots-shape: linear-gradient(to top, transparent 30%, black 100%); }

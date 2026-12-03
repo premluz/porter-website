@@ -1,0 +1,56 @@
+/* The landing is a Mac at dusk: copy on the wallpaper, the working desktop beside it, Porter at the screen's right edge. */
+.hero {
+  position: sticky; top: min(0px, calc(100svh - var(--hero-h, 100svh))); display: grid; grid-template-columns: minmax(340px, 40vw) 1fr; gap: var(--s-32);
+  height: max(100svh, 720px); padding: calc(var(--menubar-h) + var(--s-32)) 0 var(--dock-zone) var(--gutter);
+  background: var(--wallpaper); overflow: hidden;
+}
+/* The brand's dotted mesh, fading towards the copy. */
+.hero::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle, var(--wallpaper-dot) 1px, transparent 1.5px) 0 0 / 26px 26px;
+  mask-image: radial-gradient(90% 80% at 80% 20%, black 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(90% 80% at 80% 20%, black 0%, transparent 70%);
+}
+/* The screen ends; night begins. */
+.hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: var(--dock-zone); background: linear-gradient(transparent, var(--night)); pointer-events: none; }
+
+.hero-copy { position: relative; z-index: 2; align-self: center; }
+.hero-copy .lede { margin-top: var(--s-24); font-size: var(--text-md); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-12); margin-top: var(--s-32); }
+.hero-small { margin-top: var(--s-16); font-size: var(--text-xs); color: var(--ink-3); }
+
+/* The demo's three chapters: the open one shows its line and fills its rule while it plays. */
+.chapters { margin-top: var(--s-32); border-top: 1px solid var(--line); }
+.chapter { position: relative; display: grid; grid-template-columns: 2.6em 1fr; width: 100%; padding: var(--s-12) 0; text-align: left; color: var(--ink-3); border-bottom: 1px solid var(--line); cursor: pointer; transition: color 0.3s; }
+.chapter:hover { color: var(--ink-2); }
+.chapter-n { font-size: var(--text-xs); font-variant-numeric: tabular-nums; line-height: 1.9; }
+.chapter-t { font-size: var(--text-md); font-weight: 600; }
+.chapter-d { grid-column: 2; display: grid; grid-template-rows: 0fr; font-size: var(--text-sm); line-height: 1.45; transition: grid-template-rows 0.5s var(--ease); }
+.chapter-d > span { overflow: hidden; }
+.chapter[aria-pressed="true"] { color: var(--ink); }
+.chapter[aria-pressed="true"] .chapter-d { grid-template-rows: 1fr; color: var(--ink-2); }
+.chapter[aria-pressed="true"] .chapter-d > span { padding-top: var(--s-4); }
+.chapter-bar { position: absolute; left: 0; bottom: -1px; width: 100%; height: 2px; background: var(--lavender); transform: scaleX(0); transform-origin: left; }
+.chapter[aria-pressed="true"] .chapter-bar { animation: chapter-fill var(--dur, 6s) linear forwards; }
+@keyframes chapter-fill { to { transform: scaleX(1); } }
+
+/* The desk is the room the windows have; the stage inside is drawn at a fixed design size (88 by 63 em, so its text sits at a developer's density) and scaled
+   to fit, anchored to the right edge so Porter always sits on the edge of the screen. */
+.desk { position: relative; z-index: 1; container-type: size; min-height: 0; }
+.stage {
+  --u: min(calc(100cqw / 1056), calc(100cqh / 756));
+  position: absolute; right: 0; top: 50%; translate: 0 -50%; width: 88em; height: 63em;
+  font-family: var(--system); font-size: calc(var(--u) * 12); line-height: 1.35; letter-spacing: 0; color: var(--ink); user-select: none;
+}
+
+@media (max-width: 1080px) {
+  .hero { grid-template-columns: 1fr; padding-right: 0; gap: var(--s-48); height: auto; }
+  .hero-copy { padding-right: var(--gutter); max-width: 620px; }
+  .desk { aspect-ratio: 1056 / 756; }
+}
+/* On a phone the stage is cropped rather than shrunk: its right 50 em, where the terminal, the agent and Porter are. */
+@media (max-width: 720px) {
+  .hero { padding-bottom: var(--s-64); }
+  .desk { aspect-ratio: 600 / 756; }
+  .stage { --u: calc(100cqw / 600); }
+}

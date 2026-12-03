@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porter · Every agent, one glance away</title>
+<meta name="description" content="Porter keeps track of your AI agents across browsers, editors, apps and terminals, and takes you to the one that needs you in one click. For Mac.">
+<meta name="theme-color" content="#100C1A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&display=swap">
+<link rel="stylesheet" href="assets/vendor/codicons/codicon.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/mascot.css">
+<link rel="stylesheet" href="css/menubar.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/windows.css">
+<link rel="stylesheet" href="css/ide.css">
+<link rel="stylesheet" href="css/terminal.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/porter.css">
+<link rel="stylesheet" href="css/gather.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/features.css">
+<link rel="stylesheet" href="css/tile-surface.css">
+<link rel="stylesheet" href="css/dawn.css">
+<link rel="stylesheet" href="css/text-reveal.css">
+<link rel="stylesheet" href="css/entrance.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+  <radialGradient id="mascot-shine" cx="0.32" cy="0.24" r="0.6"><stop class="shine-a" offset="0"/><stop class="shine-b" offset="1"/></radialGradient>
+  <radialGradient id="mascot-shade" cx="0.42" cy="0.36" r="0.72"><stop class="shade-a" offset="0.62"/><stop class="shade-b" offset="1"/></radialGradient>
+</defs></svg>
+
+<header class="menubar">
+  <a class="menu-app" href="#top"><span class="mascot" data-shape="round" data-tone="lavender"></span>Porter</a>
+  <nav class="menu-items" aria-label="Main"><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#film">Film</a><a href="#faq">FAQ</a></nav>
+  <div class="menu-status">
+    <a class="menu-cta" href="#access">Get early access</a>
+    <svg class="menu-wifi" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0zM3.4 6.8a6.5 6.5 0 0 1 9.2 0l-1.1 1.1a5 5 0 0 0-7 0zM1.2 4.6a9.6 9.6 0 0 1 13.6 0l-1.1 1.1a8 8 0 0 0-11.4 0z"/></svg>
+    <i class="menu-battery" aria-hidden="true"></i>
+    <time class="menu-clock"></time>
+  </div>
+</header>
+
+<main>
+<div class="hero-track" id="top">
+<section class="hero" data-scene="hero">
+  <div class="hero-copy">
+    <h1 data-text-reveal="load">Porter brings<br><span class="soft">agents in one place</span></h1>
+    <p class="lede"><strong class="brand-name">Porter</strong> keeps track of your AI agents across browsers, editors, apps and terminals, and takes you to the one that needs you in one click.</p>
+    <div class="hero-actions"><a class="button button-primary" href="#access">Get early access</a><a class="button button-ghost" href="#film">Watch the film</a></div>
+    <ol class="chapters" aria-label="See Porter work, in three steps" hidden>
+      <li><button class="chapter" data-step="work" aria-pressed="true"><span class="chapter-n">01</span><span class="chapter-t">Your agents work</span><span class="chapter-d"><span>A chat in the browser, an agent in the editor, another in the terminal. Porter sits at the edge, green while they work.</span></span><i class="chapter-bar"></i></button></li>
+      <li><button class="chapter" data-step="needs" aria-pressed="false"><span class="chapter-n">02</span><span class="chapter-t">One needs you</span><span class="chapter-d"><span>The editor's agent asks a question behind another window. Porter hops, turns amber and sends a quiet Mac notice.</span></span><i class="chapter-bar"></i></button></li>
+      <li><button class="chapter" data-step="back" aria-pressed="false"><span class="chapter-n">03</span><span class="chapter-t">One click back</span><span class="chapter-d"><span>Hover to see who is waiting, open the pane, click the row. The exact window comes forward and you answer.</span></span><i class="chapter-bar"></i></button></li>
+    </ol>
+    <p class="hero-small">Nothing leaves your Mac. Porter reads titles and status, never your conversations.</p>
+  </div>
+  <div class="hero-view"><div class="gather-group">
+    <div class="gather-titles"><h2 class="gather-title gather-title-a" data-text-reveal="scene" data-reveal-scene="a">Agents are everywhere.</h2><h2 class="gather-title gather-title-b" data-text-reveal="scene" data-reveal-scene="b">One place for every agent,<br><span class="soft">wherever it runs.</span></h2></div>
+    <ul class="gather-slots" aria-hidden="true"><li></li><li></li><li></li><li></li></ul>
+  </div></div>
+  <div class="desk" aria-hidden="true"><div class="stage" id="stage"></div></div>
+  <div class="dock" aria-hidden="true">
+    <i class="app app-finder is-running"></i><i class="app app-browser is-running"></i><i class="app app-editor is-running"></i><i class="app app-terminal is-running"></i><i class="app app-chat"></i><i class="app app-notes"></i>
+    <i class="dock-rule"></i><i class="app app-porter is-running"><span class="mascot" data-shape="round" data-tone="lavender"></span></i>
+  </div>
+</section>
+<div class="hero-run" aria-hidden="true"></div>
+</div>
+
+
+<section class="section features" id="features">
+  <div class="page">
+    <div class="bento">
+      <article class="tile tile-film reveal">
+        <video src="assets/porter-demo.mp4" poster="assets/porter-demo-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Porter's face at the edge of a Mac screen, opening into its list of conversations"></video>
+        <div class="tile-copy"><h3>The face at the edge</h3><p>Gray when all is calm, green while agents work, amber when one needs you. It even follows your pointer.</p></div>
+      </article>
+      <article class="tile tile-needs reveal" data-light="amber" data-from="top-right">
+        <div class="tile-art ui">
+          <p class="pane-group">Needs you</p>
+          <div class="pane-row is-hot"><span class="mascot" data-shape="hexagon" data-tone="amber"></span><div><b>Migrate settings to the new schema</b><span class="meta"><em class="tag">atlas</em>VS Code · Needs you</span></div></div>
+          <p class="pane-group">Today</p>
+          <div class="pane-row"><span class="mascot" data-shape="pentagon" data-tone="green"></span><div><b>Fix the flaky resume test</b><span class="meta"><em class="tag">harbor</em>Terminal · Working</span></div></div>
+          <div class="pane-row"><span class="mascot" data-shape="pentagon" data-tone="green"></span><div><b>Trip budget, three options</b><span class="meta">Chrome · Working</span></div></div>
+        </div>
+        <div class="tile-copy"><h3>Needs you, first</h3><p>A waiting question goes to the top of the list, with a quiet Mac notice. No more agents sitting idle.</p></div>
+      </article>
+      <article class="tile tile-back reveal" data-light="blue" data-from="bottom-left" data-dots="band">
+        <div class="tile-art path"><span class="chip">VS Code</span><i></i><span class="chip">atlas</span><i></i><span class="chip chip-hot"><i class="dot dot-amber"></i>Agent tab</span></div>
+        <div class="tile-copy"><h3>One click back</h3><p>Porter brings forward the exact tab, window or app, in the right browser profile and the right project.</p></div>
+      </article>
+      <article class="tile reveal" data-light="mist" data-dots="rise">
+        <div class="tile-art ui sources"><p><span>Chrome</span><i class="toggle is-on"></i></p><p><span>Safari</span><i class="toggle"></i></p><p><span>VS Code</span><i class="toggle is-on"></i></p><p><span>Desktop apps</span><i class="toggle is-on"></i></p><p><span>Terminal</span><i class="toggle is-on"></i></p></div>
+        <div class="tile-copy"><h3>Every source, your choice</h3><p>Claude and ChatGPT in Chrome or Safari, Claude Code and Codex in VS Code, the desktop apps, agents in terminals.</p></div>
+      </article>
+      <article class="tile reveal" data-light="violet" data-from="bottom-right" data-dots="ring">
+        <div class="tile-art ui legend">
+          <p><span class="mascot" data-shape="hexagon" data-tone="amber"></span>Needs you</p><p><span class="mascot" data-shape="pentagon" data-tone="green"></span>Working</p>
+          <p><span class="mascot" data-shape="round" data-tone="quiet"></span>Idle</p><p><span class="mascot" data-shape="round" data-tone="unknown"></span>Unknown</p>
+        </div>
+        <div class="tile-copy"><h3>Honest status</h3><p>When Porter can't see an agent, it says unknown. It never calls a task done that it didn't see finish.</p></div>
+      </article>
+      <article class="tile reveal" data-light="coral" data-from="top-right" data-dots="disc">
+        <div class="tile-art voice"><span class="mascot" data-shape="round" data-tone="lavender"></span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><q>Porter, show the task</q></div>
+        <div class="tile-copy"><h3>Hands-free <em class="soon">Coming soon</em></h3><p>Hear when an agent is waiting, and ask Porter to take you there.</p></div>
+      </article>
+    </div>
+    <ol class="setup reveal">
+      <li><span>1</span><h3>Install Porter</h3><p>One app for your Mac. No account, no config files.</p></li>
+      <li><span>2</span><h3>Choose what it sees</h3><p>Switch each source on or off. Titles and status only.</p></li>
+      <li><span>3</span><h3>Get back to work</h3><p>When the face turns amber, one click takes you there.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="dawn">
+  <div class="dome" aria-hidden="true"></div>
+  <section class="section privacy" id="privacy">
+    <div class="page">
+      <p class="eyebrow reveal">Private by design</p>
+      <h2 class="reveal" data-text-reveal="view">It never reads your conversations.<br><span class="soft">It only knows where they are.</span></h2>
+      <div class="facts reveal">
+        <div><h3>Titles and status only</h3><p>Porter sees a chat's title, its project and whether it is working or waiting. Never the messages.</p></div>
+        <div><h3>Nothing leaves your Mac</h3><p>No account, no server, no analytics. Everything stays on this computer.</p></div>
+        <div><h3>Honest about what it knows</h3><p>When Porter can't see an agent's state, it shows nothing rather than guess.</p></div>
+        <div><h3>It guides, never acts</h3><p>Porter takes you to the conversation. It never answers or approves anything for you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section film" id="film">
+    <div class="page">
+      <div class="section-head reveal"><h2 data-text-reveal="view">Meet Porter<br><span class="soft">in thirty seconds.</span></h2></div>
+      <video class="film-video reveal" src="assets/film.mp4" poster="assets/film-poster.jpg" controls playsinline preload="none"></video>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <div class="page faq-grid">
+      <h2 class="reveal" data-text-reveal="view">Questions</h2>
+      <div class="reveal">
+        <details><summary>Which agents does Porter work with?</summary><p>Claude and ChatGPT in Chrome or Safari, Claude Code and Codex in VS Code, the Claude and ChatGPT desktop apps, and Claude Code agents running in a terminal.</p></details>
+        <details><summary>Does Porter read my chats?</summary><p>No. It reads titles and status signals only, and keeps nothing off your Mac.</p></details>
+        <details><summary>Why does it ask for permissions?</summary><p>To list your tabs and windows it needs macOS's Automation permission for your browsers and Accessibility for the desktop apps. Each source can be switched off in Setup.</p></details>
+        <details><summary>Does it send prompts or approve commands?</summary><p>No. Porter only takes you to the right place; you answer in the agent's own window.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section access" id="access">
+    <div class="page access-inner reveal">
+      <ul class="lineup" aria-hidden="true"><li><span class="mascot" data-shape="square" data-tone="coral"></span></li><li><span class="mascot" data-shape="round" data-tone="mist"></span></li><li class="lineup-porter"><span class="mascot" data-shape="round" data-tone="lavender"></span></li><li><span class="mascot" data-shape="peak" data-tone="graphite"></span></li><li><span class="mascot" data-shape="capsule" data-tone="blue"></span></li></ul>
+      <h2 data-text-reveal="view">Never lose an agent.<br><span class="soft">Never keep one waiting.</span></h2>
+      <a class="button button-dark" href="mailto:[early-access email]?subject=Porter%20early%20access">Get early access</a>
+      <p class="muted">For Mac</p>
+    </div>
+  </section>
+  <footer class="footer page"><span class="footer-brand"><span class="mascot" data-shape="round" data-tone="lavender"></span>Porter</span><span class="muted">Made for people who work with many minds.</span></footer>
+</div>
+</main>
+</body>
+</html>

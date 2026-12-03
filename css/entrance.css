@@ -1,0 +1,35 @@
+/* The hero's entrance, played once on load, in one order: the menu bar drops in, the heading reveals
+   (js/text-reveal.js, which starts at its own DELAY.load), the copy rises under it a line at a time, the windows land
+   back to front, then the agents, Porter's tab and the Dock. Every element rests in its normal state and only the
+   `from` frame hides it, so with reduced motion (css/base.css turns animation off) or a stalled script nothing stays
+   hidden. Keyframes use `transform`, which composes with the `translate` and `scale` the scroll scene drives. */
+.hero, .menubar {
+  --enter-step: 80ms;
+  --enter-copy: 520ms; --enter-desk: 260ms; --enter-cast: 900ms;
+  --enter-rise: 14px;
+}
+.menubar { animation: enter-drop 0.7s var(--ease) backwards; }
+.hero::before { animation: enter-fade 1.8s var(--ease) backwards; }
+
+.hero-copy > :is(.lede, .hero-actions, .hero-small) { animation: enter-rise 0.9s var(--ease) backwards; animation-delay: calc(var(--enter-copy) + var(--i) * var(--enter-step)); }
+.hero-copy > .lede { --i: 0; }
+.hero-copy > .hero-actions { --i: 1; }
+.hero-copy > .hero-small { --i: 2; }
+
+/* One small bounce as each window lands, the same spring as Porter's pane. */
+.win { animation: enter-window 0.9s var(--spring-settle) backwards; animation-delay: calc(var(--enter-desk) + var(--i) * var(--enter-step)); }
+.win-app { --i: 0; }
+.win-ide { --i: 1; }
+.win-browser { --i: 2; }
+.win-term { --i: 3; }
+
+.hopper { animation: enter-fade 0.5s var(--ease) backwards; animation-delay: var(--enter-cast); }
+.porter { animation: enter-edge 0.7s var(--spring-settle) backwards; animation-delay: calc(var(--enter-cast) + var(--enter-step)); }
+.dock { animation: enter-dock 0.9s var(--spring-settle) backwards; animation-delay: calc(var(--enter-cast) + 2 * var(--enter-step)); }
+
+@keyframes enter-drop { from { opacity: 0; transform: translateY(-100%); } }
+@keyframes enter-fade { from { opacity: 0; } }
+@keyframes enter-rise { from { opacity: 0; transform: translateY(var(--enter-rise)); } }
+@keyframes enter-window { from { opacity: 0; transform: translateY(2.4em) scale(0.96); } }
+@keyframes enter-edge { from { transform: translateX(4em); } }
+@keyframes enter-dock { from { opacity: 0; transform: translateY(60%); } }

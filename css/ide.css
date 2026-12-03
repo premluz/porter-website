@@ -1,0 +1,77 @@
+/* The editor, after VS Code's Dark Modern: title bar with the command centre, activity bar, Explorer, tabs and
+   breadcrumbs, the agent panel where a question waits, and the status bar. Icons are VS Code's codicons. */
+.stage .codicon { font-size: 1.3em; }
+.win-ide { background: var(--vsc-editor); color: var(--vsc-text); }
+.ide-bar { background: var(--vsc-side); box-shadow: inset 0 -1px 0 var(--vsc-border); color: var(--vsc-dim); }
+.ide-nav { display: flex; gap: 0.7em; margin-left: auto; }
+.ide-search { display: flex; align-items: center; justify-content: center; gap: 0.5em; width: 26em; height: 1.75em; border-radius: 0.5em; background: var(--vsc-input); box-shadow: inset 0 0 0 1px var(--vsc-border); font-size: 0.92em; }
+.ide-layout { display: flex; gap: 0.7em; margin-left: auto; }
+
+.ide { flex: 1; display: grid; grid-template-columns: 3.4em 13em 1fr 20em; min-height: 0; }
+.ide > * { min-width: 0; box-shadow: inset -1px 0 0 var(--vsc-border); }
+
+.ide-activity { display: flex; flex-direction: column; align-items: center; gap: 1.3em; padding-block: 0.9em; background: var(--vsc-side); color: var(--vsc-dim); }
+.ide-activity .codicon { font-size: 1.75em; }
+.ide-activity .is-on { color: var(--vsc-text); box-shadow: -0.85em 0 0 -0.7em var(--vsc-accent); }
+.ide-activity-end { margin-top: auto; }
+
+.ide-files { padding-top: 0.7em; background: var(--vsc-side); }
+.ide-head { display: flex; justify-content: space-between; align-items: center; padding: 0 1em 0.7em 1.4em; font-size: 0.86em; letter-spacing: 0.04em; text-transform: uppercase; color: var(--vsc-dim); }
+.ide-root { display: flex; align-items: center; gap: 0.2em; padding: 0.2em 0.5em; font-size: 0.86em; font-weight: 700; text-transform: uppercase; }
+.file { display: flex; align-items: center; gap: 0.4em; padding: 0.18em 0.8em 0.18em 1.4em; white-space: nowrap; }
+.file.d1 { padding-left: 2.6em; }
+.file.is-open { background: var(--vsc-selected); }
+/* File-type badges, as the Explorer's icon theme draws them. */
+.fi { flex: none; width: 1.5em; font: 700 0.72em/1 var(--mono); font-style: normal; text-align: center; }
+.fi-ts::before { content: 'TS'; color: var(--vsc-file-ts); }
+.fi-json::before { content: '{}'; color: var(--vsc-file-json); }
+.fi-md::before { content: 'M↓'; color: var(--vsc-file-md); }
+
+.ide-editor { display: flex; flex-direction: column; }
+.ide-tabs { flex: none; display: flex; background: var(--vsc-side); box-shadow: inset 0 -1px 0 var(--vsc-border); color: var(--vsc-dim); }
+.ide-tabs span { display: flex; align-items: center; gap: 0.5em; padding: 0.55em 0.9em; box-shadow: inset -1px 0 0 var(--vsc-border); }
+.ide-tabs .is-active { background: var(--vsc-editor); color: var(--vsc-text); box-shadow: inset 0 1px 0 var(--vsc-accent), inset -1px 0 0 var(--vsc-border); }
+.ide-tabs .codicon { font-size: 1.1em; margin-left: 0.4em; }
+.ide-crumbs { flex: none; display: flex; align-items: center; gap: 0.3em; padding: 0.3em 1.1em; font-size: 0.92em; color: var(--vsc-dim); }
+.ide-crumbs .codicon { font-size: 1.1em; }
+.code { counter-reset: line; padding-top: 0.3em; font-family: var(--mono); line-height: 1.6; white-space: pre; }
+.code li { counter-increment: line; }
+.code li::before { content: counter(line); display: inline-block; width: 2.8em; margin-right: 1.4em; text-align: right; color: var(--vsc-faint); }
+.code li:nth-child(5) { background: var(--vsc-hover); }
+.code b { font-weight: 400; }
+.code .k { color: var(--code-keyword); }
+.code .c { color: var(--code-control); }
+.code .f { color: var(--code-function); }
+.code .s { color: var(--code-string); }
+.code .n { color: var(--code-number); }
+.code .v { color: var(--code-plain); }
+.code .t { color: var(--code-type); }
+
+.ide-agent { display: flex; flex-direction: column; gap: 0.9em; padding: 0 0.9em; background: var(--vsc-side); box-shadow: none; }
+.agent-head { display: flex; align-items: center; gap: 0.5em; margin-inline: -0.9em; padding: 0.55em 0.9em; box-shadow: inset 0 -1px 0 var(--vsc-border); }
+.agent-head span { display: flex; gap: 0.7em; margin-left: auto; color: var(--vsc-dim); }
+.agent-task { align-self: flex-end; max-width: 92%; padding: 0.55em 0.8em; border-radius: 0.7em; background: var(--vsc-input); }
+.agent-steps { display: grid; gap: 0.35em; color: var(--vsc-dim); }
+.agent-steps li { display: flex; align-items: center; gap: 0.5em; }
+.agent-steps .codicon { color: var(--green); }
+.agent-composer { display: flex; align-items: center; margin: 0 0 0.9em; border-radius: 0.6em; background: var(--vsc-input); box-shadow: inset 0 0 0 1px var(--vsc-border); color: var(--vsc-dim); }
+.agent-composer span { display: flex; gap: 0.6em; margin-left: auto; }
+
+/* The agent's state: working, or waiting on you. The words change with the colour. */
+.st-needs { display: none; color: var(--amber); }
+.stage[data-ask="on"] .ide-agent .st-work { display: none; }
+.stage[data-ask="on"] .ide-agent .st-needs { display: flex; }
+
+/* The question itself sits low in the panel, where another window easily covers it. */
+.ask { margin-top: auto; padding: 0.8em; border-radius: 0.6em; background: var(--vsc-editor); box-shadow: inset 0 0 0 1px var(--vsc-border); opacity: 0; translate: 0 0.6em; transition: opacity 0.35s var(--ease), translate 0.45s var(--ease); }
+.stage[data-ask="on"] .ask { opacity: 1; translate: 0 0; }
+.ask-q { font-weight: 600; }
+.ask-actions { display: flex; justify-content: flex-end; gap: 0.5em; margin-top: 0.7em; }
+.ask-actions span { padding: 0.3em 1em; border-radius: 0.35em; background: var(--vsc-selected); }
+.ask-actions .ask-yes { background: var(--vsc-accent); color: var(--white); }
+
+.ide-status { flex: none; display: flex; align-items: center; gap: 1.1em; height: 1.9em; padding-right: 0.9em; background: var(--vsc-side); box-shadow: inset 0 1px 0 var(--vsc-border); font-size: 0.92em; color: var(--vsc-dim); }
+.ide-status span { display: flex; align-items: center; gap: 0.3em; }
+.ide-status .codicon { font-size: 1.15em; }
+.ide-remote { align-self: stretch; padding-inline: 0.8em; background: var(--vsc-accent); color: var(--white); }
+.ide-status-end { margin-left: auto; }
